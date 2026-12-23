@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
+function publicAsset(path) {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
+}
+
 function shufflePhotos(photos) {
   const shuffled = [...photos]
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
@@ -21,7 +25,7 @@ function App() {
   useEffect(() => {
     let active = true
 
-    fetch('/photos.json')
+    fetch(publicAsset('/photos.json'))
       .then((response) => {
         if (!response.ok) throw new Error(`Photo list request failed (${response.status})`)
         return response.json()
@@ -64,7 +68,7 @@ function App() {
 
   return (
     <main className="page">
-      <audio ref={audioRef} src="/song.mp3" loop preload="none" />
+      <audio ref={audioRef} src={publicAsset('/song.mp3')} loop preload="none" />
       <article className="birthday-card">
         <button
           className="music-button"
@@ -103,7 +107,7 @@ function App() {
             <div className="photo-grid">
               {photos.map((photo) => (
                 <figure className="photo" key={photo.src}>
-                  <img src={photo.src} alt={photo.alt} loading="lazy" />
+                  <img src={publicAsset(photo.src)} alt={photo.alt} loading="lazy" />
                 </figure>
               ))}
             </div>
